@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoveLink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--rose:#FF6B8A;--rose-deep:#E8527A;--rose-light:#FFB3C4;--rose-pale:#FFF0F3;
+--plum:#6B3FA0;--plum-light:#9B6FD0;--gold:#F5A623;
+--ink:#1A1025;--ink-mid:#3D2B4E;--muted:#8B7A96;--faint:#F8F4FA;
+--card:#FFFFFF;--border:rgba(107,63,160,0.12);
+--grad:linear-gradient(135deg,#FF6B8A 0%,#9B6FD0 50%,#6B3FA0 100%);
+--grad2:linear-gradient(135deg,#FFB3C4 0%,#E8D5FF 100%);
+--shadow:0 4px 24px rgba(107,63,160,0.12);
+--shadow-lg:0 12px 48px rgba(107,63,160,0.18);
+--r:16px;--r-sm:10px;
+font-family:'DM Sans',sans-serif;
+}
+body{background:var(--faint);color:var(--ink);min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Fraunces',serif}
+
+/* ===== NAVIGATION ===== */
+nav{background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{font-family:'Fraunces',serif;font-size:22px;font-weight:600;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.lang-btn{background:var(--faint);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--ink-mid);transition:all .2s}
+.lang-btn:hover{background:var(--grad2);border-color:var(--rose-light)}
+.btn{padding:10px 20px;border-radius:24px;font-size:14px;font-weight:500;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 4px 16px rgba(255,107,138,0.35)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,107,138,0.45)}
+.btn-outline{background:transparent;border:1.5px solid var(--rose);color:var(--rose-deep)}
+.btn-outline:hover{background:var(--rose-pale)}
+.btn-sm{padding:7px 16px;font-size:13px;border-radius:20px}
+
+/* ===== SCREENS ===== */
+.screen{display:none;min-height:calc(100vh - 64px)}
+.screen.active{display:block}
+
+/* ===== LANDING ===== */
+#landing{background:linear-gradient(160deg,#FFF0F3 0%,#F0E8FF 50%,#E8F0FF 100%)}
+.hero{text-align:center;padding:80px 24px 60px;max-width:760px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--rose-light);border-radius:20px;padding:6px 16px;font-size:13px;color:var(--rose-deep);margin-bottom:32px;animation:fadeIn .6s ease}
+.hero h1{font-size:clamp(42px,6vw,72px);font-weight:300;line-height:1.1;margin-bottom:20px;color:var(--ink)}
+.hero h1 em{font-style:italic;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:18px;color:var(--muted);line-height:1.7;margin-bottom:40px;font-weight:300}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.couple-preview{display:flex;justify-content:center;gap:24px;padding:0 24px 60px;flex-wrap:wrap}
+.couple-card{background:var(--card);border-radius:var(--r);padding:24px;width:220px;box-shadow:var(--shadow);text-align:center;animation:slideUp .6s ease both}
+.couple-card:nth-child(2){animation-delay:.1s}
+.couple-card:nth-child(3){animation-delay:.2s}
+.avatar-pair{display:flex;justify-content:center;gap:-8px;margin-bottom:12px}
+.avatar{width:48px;height:48px;border-radius:50%;border:3px solid #fff;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.avatar:nth-child(2){margin-left:-12px}
+.streak-badge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#FF6B8A,#F5A623);color:#fff;border-radius:12px;padding:4px 10px;font-size:12px;font-weight:500;margin-bottom:8px}
+.couple-name{font-family:'Fraunces',serif;font-size:15px;font-weight:400;color:var(--ink)}
+.couple-since{font-size:12px;color:var(--muted)}
+
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;padding:0 24px 60px;max-width:900px;margin:0 auto}
+.feat-card{background:var(--card);border-radius:var(--r);padding:24px;border:1px solid var(--border);transition:all .2s}
+.feat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.feat-icon{font-size:32px;margin-bottom:12px}
+.feat-title{font-family:'Fraunces',serif;font-size:17px;font-weight:400;margin-bottom:8px;color:var(--ink)}
+.feat-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+.pricing-section{padding:40px 24px 60px;max-width:760px;margin:0 auto;text-align:center}
+.pricing-title{font-size:clamp(28px,4vw,42px);font-weight:300;margin-bottom:8px}
+.pricing-sub{color:var(--muted);margin-bottom:40px;font-size:15px}
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:560px;margin:0 auto}
+.plan-card{background:var(--card);border-radius:var(--r);padding:28px;border:1px solid var(--border);text-align:left}
+.plan-card.premium{background:var(--grad);color:#fff;border:none}
+.plan-name{font-family:'Fraunces',serif;font-size:20px;font-weight:400;margin-bottom:4px}
+.plan-price{font-size:32px;font-weight:600;margin-bottom:16px}
+.plan-price span{font-size:14px;font-weight:400;opacity:.7}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.plan-features li{font-size:13px;display:flex;align-items:center;gap:8px}
+.plan-features li::before{content:'✓';font-weight:600;color:var(--rose)}
+.plan-card.premium .plan-features li::before{color:#FFB3C4}
+.plan-card.premium .plan-features li{opacity:.9}
+
+/* ===== AUTH ===== */
+#auth{display:none;align-items:center;justify-content:center;padding:40px 24px;background:linear-gradient(160deg,#FFF0F3 0%,#F0E8FF 100%)}
+#auth.active{display:flex}
+.auth-box{background:var(--card);border-radius:20px;padding:40px;width:100%;max-width:420px;box-shadow:var(--shadow-lg)}
+.auth-logo{font-family:'Fraunces',serif;font-size:28px;font-weight:600;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-align:center;margin-bottom:8px}
+.auth-tagline{text-align:center;color:var(--muted);font-size:14px;margin-bottom:32px}
+.form-group{margin-bottom:18px}
+.form-label{display:block;font-size:13px;font-weight:500;color:var(--ink-mid);margin-bottom:6px}
+.form-input{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:14px;font-family:'DM Sans',sans-serif;color:var(--ink);outline:none;transition:border .2s;background:#fff}
+.form-input:focus{border-color:var(--plum-light)}
+.auth-switch{text-align:center;margin-top:20px;font-size:14px;color:var(--muted)}
+.auth-switch a{color:var(--rose);cursor:pointer;font-weight:500}
+.auth-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:28px;gap:0}
+.auth-tab{flex:1;padding:10px;text-align:center;font-size:14px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s}
+.auth-tab.active{color:var(--rose-deep);border-color:var(--rose)}
+
+/* ===== DASHBOARD ===== */
+#dashboard{display:none}
+#dashboard.active{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 64px)}
+
+.sidebar{background:var(--card);border-right:1px solid var(--border);padding:24px 16px;display:flex;flex-direction:column;gap:4px}
+.sidebar-section{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding:12px 12px 6px;margin-top:8px}
+.sidebar-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r-sm);cursor:pointer;font-size:14px;color:var(--ink-mid);transition:all .2s}
+.sidebar-item:hover{background:var(--rose-pale)}
+.sidebar-item.active{background:linear-gradient(135deg,rgba(255,107,138,.12),rgba(155,111,208,.12));color:var(--rose-deep);font-weight:500}
+.sidebar-item .si-icon{font-size:18px;width:22px;text-align:center}
+.sidebar-badge{margin-left:auto;background:var(--rose);color:#fff;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}
+
+.main-content{padding:32px;overflow-y:auto}
+.page{display:none}
+.page.active{display:block}
+
+/* ===== COUPLE CONNECT ===== */
+.connect-hero{text-align:center;padding:40px 24px;max-width:500px;margin:0 auto}
+.connect-hero h2{font-size:32px;font-weight:300;margin-bottom:12px}
+.connect-hero p{color:var(--muted);margin-bottom:32px;line-height:1.7}
+.invite-code-box{background:var(--grad2);border-radius:var(--r);padding:24px;margin-bottom:24px;text-align:center}
+.invite-code{font-size:32px;font-weight:600;letter-spacing:.2em;color:var(--plum);font-family:'DM Sans',sans-serif;margin-bottom:8px}
+.invite-code-label{font-size:13px;color:var(--muted)}
+.divider{display:flex;align-items:center;gap:12px;margin:24px 0;color:var(--muted);font-size:13px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ===== FEED ===== */
+.feed-compose{background:var(--card);border-radius:var(--r);padding:20px;margin-bottom:20px;border:1px solid var(--border)}
+.compose-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.compose-avatar{width:40px;height:40px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;font-weight:600;flex-shrink:0}
+.compose-input{flex:1;border:1.5px solid var(--border);border-radius:24px;padding:10px 16px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;color:var(--ink);transition:border .2s}
+.compose-input:focus{border-color:var(--plum-light)}
+.compose-actions{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.compose-moods{display:flex;gap:8px}
+.mood-btn{font-size:20px;cursor:pointer;opacity:.6;transition:all .2s;border:none;background:none}
+.mood-btn:hover,.mood-btn.active{opacity:1;transform:scale(1.2)}
+.mood-btn.active{filter:drop-shadow(0 2px 8px rgba(255,107,138,.5))}
+
+.post-card{background:var(--card);border-radius:var(--r);padding:20px;margin-bottom:16px;border:1px solid var(--border);animation:slideUp .4s ease}
+.post-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.post-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.post-meta{flex:1}
+.post-name{font-size:14px;font-weight:500;color:var(--ink)}
+.post-time{font-size:12px;color:var(--muted)}
+.post-mood{font-size:18px}
+.post-text{font-size:15px;color:var(--ink);line-height:1.7;margin-bottom:14px}
+.post-image{border-radius:var(--r-sm);width:100%;margin-bottom:14px;max-height:300px;object-fit:cover;background:var(--grad2);height:200px;display:flex;align-items:center;justify-content:center;font-size:40px}
+.post-reactions{display:flex;gap:16px;padding-top:12px;border-top:1px solid var(--border)}
+.reaction-btn{background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);transition:all .2s;font-family:'DM Sans',sans-serif;padding:4px 8px;border-radius:16px}
+.reaction-btn:hover{background:var(--rose-pale);color:var(--rose-deep)}
+.reaction-btn.liked{color:var(--rose);background:var(--rose-pale)}
+
+/* ===== STREAK ===== */
+.streak-hero{text-align:center;padding:40px 0;max-width:400px;margin:0 auto}
+.streak-number{font-size:96px;font-weight:300;font-family:'Fraunces',serif;line-height:1;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:pulse 2s infinite}
+.streak-label{font-size:18px;color:var(--muted);margin-top:8px}
+.streak-calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:32px 0;max-width:360px;margin-left:auto;margin-right:auto}
+.streak-day{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500}
+.streak-day.done{background:var(--grad);color:#fff}
+.streak-day.today{background:var(--grad2);color:var(--plum);border:2px solid var(--rose)}
+.streak-day.empty{background:var(--border);color:var(--muted)}
+.milestone-cards{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.milestone{background:var(--card);border-radius:var(--r-sm);padding:16px;text-align:center;border:1px solid var(--border);min-width:100px;flex:1}
+.milestone.achieved{background:var(--grad);color:#fff;border:none}
+.milestone-icon{font-size:28px;margin-bottom:4px}
+.milestone-days{font-size:13px;font-weight:600}
+.milestone-label{font-size:11px;opacity:.7}
+
+/* ===== QUESTIONS ===== */
+.question-card{background:var(--card);border-radius:20px;padding:40px;max-width:600px;margin:0 auto;border:1px solid var(--border);text-align:center;box-shadow:var(--shadow)}
+.q-number{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+.q-text{font-family:'Fraunces',serif;font-size:clamp(20px,3vw,28px);font-weight:300;line-height:1.4;color:var(--ink);margin-bottom:32px;font-style:italic}
+.q-hearts{font-size:24px;letter-spacing:4px;margin-bottom:32px;opacity:.5}
+.q-textarea{width:100%;border:1.5px solid var(--border);border-radius:var(--r-sm);padding:14px 16px;font-size:14px;font-family:'DM Sans',sans-serif;resize:none;outline:none;color:var(--ink);transition:border .2s;line-height:1.6}
+.q-textarea:focus{border-color:var(--plum-light)}
+.q-nav{display:flex;align-items:center;justify-content:space-between;margin-top:24px}
+.q-progress{flex:1;height:4px;background:var(--border);border-radius:2px;margin:0 16px}
+.q-progress-fill{height:100%;background:var(--grad);border-radius:2px;transition:width .4s ease}
+.partner-answer{background:var(--grad2);border-radius:var(--r-sm);padding:16px;margin-top:16px;text-align:left}
+.partner-answer-label{font-size:12px;font-weight:600;color:var(--plum);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.partner-answer-text{font-size:14px;color:var(--ink-mid);font-style:italic}
+
+/* ===== MEMORY ===== */
+.memory-card{background:var(--grad);border-radius:20px;padding:40px;max-width:560px;margin:0 auto;color:#fff;text-align:center;box-shadow:var(--shadow-lg)}
+.memory-date{font-size:12px;opacity:.7;text-transform:uppercase;letter-spacing:.1em;margin-bottom:24px}
+.memory-emoji{font-size:64px;margin-bottom:20px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.2))}
+.memory-text{font-family:'Fraunces',serif;font-size:22px;font-weight:300;font-style:italic;line-height:1.5;opacity:.95;margin-bottom:24px}
+.memory-caption{font-size:14px;opacity:.7;margin-bottom:32px}
+.memory-nav{display:flex;gap:12px;justify-content:center}
+.btn-ghost{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:10px 24px;border-radius:20px;cursor:pointer;font-size:14px;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-ghost:hover{background:rgba(255,255,255,.25)}
+
+/* ===== SETTINGS ===== */
+.settings-section{background:var(--card);border-radius:var(--r);padding:24px;margin-bottom:20px;border:1px solid var(--border)}
+.settings-title{font-family:'Fraunces',serif;font-size:18px;font-weight:400;margin-bottom:16px;color:var(--ink)}
+.settings-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)}
+.settings-row:last-child{border:none;padding-bottom:0}
+.settings-label{font-size:14px;color:var(--ink-mid)}
+.settings-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.toggle{width:44px;height:24px;background:var(--border);border-radius:12px;cursor:pointer;position:relative;transition:background .2s;border:none;flex-shrink:0}
+.toggle.on{background:var(--rose)}
+.toggle::after{content:'';position:absolute;width:20px;height:20px;background:#fff;border-radius:50%;top:2px;left:2px;transition:left .2s;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.toggle.on::after{left:22px}
+.lang-select{display:flex;gap:8px;flex-wrap:wrap}
+.lang-option{padding:6px 14px;border-radius:16px;border:1.5px solid var(--border);font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;color:var(--ink-mid)}
+.lang-option.selected{background:var(--grad);color:#fff;border-color:transparent}
+.theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+.theme-swatch{aspect-ratio:1;border-radius:10px;cursor:pointer;border:2px solid transparent;transition:all .2s}
+.theme-swatch.selected{border-color:var(--plum);transform:scale(1.08)}
+
+/* ===== PREMIUM ===== */
+.premium-hero{background:var(--grad);border-radius:20px;padding:48px 32px;text-align:center;color:#fff;margin-bottom:32px}
+.premium-hero h2{font-family:'Fraunces',serif;font-size:36px;font-weight:300;margin-bottom:8px}
+.premium-hero p{opacity:.85;font-size:16px;margin-bottom:28px}
+.premium-feats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pf-card{background:rgba(255,255,255,.12);border-radius:var(--r-sm);padding:16px;border:1px solid rgba(255,255,255,.2)}
+.pf-card .icon{font-size:24px;margin-bottom:8px}
+.pf-card .title{font-size:13px;font-weight:500;margin-bottom:4px}
+.pf-card .desc{font-size:12px;opacity:.75}
+
+/* ===== NOTIFICATIONS ===== */
+.notif-list{display:flex;flex-direction:column;gap:1px;background:var(--border)}
+.notif-item{background:var(--card);padding:16px 20px;display:flex;align-items:flex-start;gap:14px;cursor:pointer;transition:background .15s}
+.notif-item:hover{background:var(--rose-pale)}
+.notif-item.unread{background:#FFF6F8}
+.notif-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+.notif-text{font-size:14px;color:var(--ink);line-height:1.5}
+.notif-time{font-size:12px;color:var(--muted);margin-top:3px}
+.notif-dot{width:8px;height:8px;background:var(--rose);border-radius:50%;flex-shrink:0;margin-top:6px}
+
+/* ===== HEADER ===== */
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.page-title{font-family:'Fraunces',serif;font-size:28px;font-weight:300;color:var(--ink)}
+.couple-chip{display:flex;align-items:center;gap:8px;background:var(--grad2);border-radius:20px;padding:6px 14px;font-size:13px;color:var(--plum)}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.float{animation:float 3s ease-in-out infinite}
+.heartbeat{animation:heartbeat 1.5s ease-in-out infinite}
+
+/* ===== UTILS ===== */
+.full-w{width:100%}
+.text-center{text-align:center}
+.mb-8{margin-bottom:8px}
+.mb-16{margin-bottom:16px}
+.mb-24{margin-bottom:24px}
+.mb-32{margin-bottom:32px}
+.gap-12{gap:12px}
+.flex{display:flex}
+.items-center{align-items:center}
+
+/* ===== AI QUESTION LOADING ===== */
+.ai-loading{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;justify-content:center;padding:20px}
+.dot-pulse{display:flex;gap:4px}
+.dot-pulse span{width:6px;height:6px;border-radius:50%;background:var(--rose);animation:dotpulse 1.4s infinite}
+.dot-pulse span:nth-child(2){animation-delay:.2s}
+.dot-pulse span:nth-child(3){animation-delay:.4s}
+@keyframes dotpulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  #dashboard.active{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .pricing-grid{grid-template-columns:1fr}
+  .premium-feats{grid-template-columns:1fr}
+  .couple-preview{gap:12px}
+}
+
+/* RTL */
+[dir="rtl"]{font-family:'DM Sans',sans-serif}
+[dir="rtl"] .sidebar-badge{margin-left:0;margin-right:auto}
+[dir="rtl"] .post-header,.compose-header{direction:rtl}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="logo" onclick="goTo('landing')" id="nav-logo">💕 LoveLink</div>
+  <div class="nav-actions">
+    <button class="lang-btn" onclick="toggleLangMenu()">🌍 <span id="lang-label">EN</span></button>
+    <div id="lang-menu" style="display:none;position:fixed;top:64px;right:24px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden;z-index:200">
+      <div onclick="setLang('en')" style="padding:10px 20px;cursor:pointer;font-size:14px;hover:background:#f5f5f5">🇺🇸 English</div>
+      <div onclick="setLang('fr')" style="padding:10px 20px;cursor:pointer;font-size:14px">🇫🇷 Français</div>
+      <div onclick="setLang('ar')" style="padding:10px 20px;cursor:pointer;font-size:14px">🇲🇦 العربية</div>
+      <div onclick="setLang('es')" style="padding:10px 20px;cursor:pointer;font-size:14px">🇪🇸 Español</div>
+    </div>
+    <div id="nav-auth-btns">
+      <button class="btn btn-outline btn-sm" onclick="showAuth('login')" id="nav-login">Sign in</button>
+      <button class="btn btn-primary btn-sm" onclick="showAuth('register')" id="nav-register">Start free</button>
+    </div>
+    <div id="nav-user" style="display:none;align-items:center;gap:10px">
+      <span style="font-size:13px;color:var(--muted)" id="nav-greeting"></span>
+      <div class="compose-avatar" style="width:36px;height:36px;font-size:14px;cursor:pointer" id="nav-avatar" onclick="goTo('dashboard','settings')">😊</div>
+    </div>
+  </div>
+</nav>
+
+<!-- LANDING -->
+<div class="screen active" id="landing">
+  <div class="hero">
+    <div class="hero-badge">💕 <span id="badge-text">The couples platform that brings you closer</span></div>
+    <h1 id="hero-title">Your love story,<br><em>beautifully shared</em></h1>
+    <p id="hero-sub">LoveLink is the private space where couples post moments, build streaks, answer fun questions, and relive memories — together.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary" style="font-size:16px;padding:14px 32px" onclick="showAuth('register')" id="hero-cta">Start your love story →</button>
+      <button class="btn btn-outline" onclick="showAuth('login')" id="hero-login">Sign in</button>
+    </div>
+  </div>
+
+  <div class="couple-preview">
+    <div class="couple-card">
+      <div class="avatar-pair"><div class="avatar" style="background:linear-gradient(135deg,#FFB3C4,#FF6B8A)">💋</div><div class="avatar" style="background:linear-gradient(135deg,#B3D4FF,#6B8AFF)">🌊</div></div>
+      <div class="streak-badge">🔥 47 days</div>
+      <div class="couple-name">Sophie & Marc</div>
+      <div class="couple-since">Together 2 years</div>
+    </div>
+    <div class="couple-card">
+      <div class="avatar-pair"><div class="avatar" style="background:linear-gradient(135deg,#B3FFD4,#6BFF8A)">🌿</div><div class="avatar" style="background:linear-gradient(135deg,#FFD4B3,#FF8A6B)">🌸</div></div>
+      <div class="streak-badge">🔥 128 days</div>
+      <div class="couple-name">Lina & Ahmed</div>
+      <div class="couple-since">Together 5 years</div>
+    </div>
+    <div class="couple-card">
+      <div class="avatar-pair"><div class="avatar" style="background:linear-gradient(135deg,#D4B3FF,#8A6BFF)">🌙</div><div class="avatar" style="background:linear-gradient(135deg,#FFB3E8,#FF6BC8)">⭐</div></div>
+      <div class="streak-badge">🔥 13 days</div>
+      <div class="couple-name">Carlos & María</div>
+      <div class="couple-since">Together 8 months</div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-bottom:24px"><h2 class="serif" style="font-size:clamp(24px,3vw,36px);font-weight:300" id="feat-title">Everything your love needs</h2></div>
+  <div class="features-grid">
+    <div class="feat-card"><div class="feat-icon">📸</div><div class="feat-title" id="f1-title">Daily Feed</div><div class="feat-desc" id="f1-desc">Share moments, moods, and memories with your partner in a private space.</div></div>
+    <div class="feat-card"><div class="feat-icon">🔥</div><div class="feat-title" id="f2-title">Love Streaks</div><div class="feat-desc" id="f2-desc">Keep connecting daily to build your streak. Celebrate milestones together.</div></div>
+    <div class="feat-card"><div class="feat-icon">❓</div><div class="feat-title" id="f3-title">Couple Questions</div><div class="feat-desc" id="f3-desc">Answer 200+ fun romantic questions. Discover new things about each other.</div></div>
+    <div class="feat-card"><div class="feat-icon">✨</div><div class="feat-title" id="f4-title">Memory Lane</div><div class="feat-desc" id="f4-desc">Relive your best moments. Surprise memory-of-the-day feature.</div></div>
+  </div>
+
+  <div class="pricing-section">
+    <h2 class="serif pricing-title" id="price-title">Simple, transparent pricing</h2>
+    <p class="pricing-sub" id="price-sub">Free forever. Upgrade when you're ready to unlock everything.</p>
+    <div class="pricing-grid">
+      <div class="plan-card">
+        <div class="plan-name" id="plan-free">Free</div>
+        <div class="plan-price">$0 <span id="plan-free-period">/month</span></div>
+        <ul class="plan-features">
+          <li id="pf1">5 posts per day</li>
+          <li id="pf2">Basic themes</li>
+          <li id="pf3">Daily questions</li>
+          <li id="pf4">Couple streak</li>
+        </ul>
+        <button class="btn btn-outline full-w" onclick="showAuth('register')" id="free-cta">Get started free</button>
+      </div>
+      <div class="plan-card premium">
+        <div class="plan-name" id="plan-prem">Premium</div>
+        <div class="plan-price">$9.99 <span id="plan-prem-period">/month</span></div>
+        <ul class="plan-features">
+          <li id="pp1">Unlimited posts</li>
+          <li id="pp2">Exclusive themes</li>
+          <li id="pp3">AI love insights</li>
+          <li id="pp4">Custom decorations</li>
+          <li id="pp5">Streak rewards</li>
+          <li id="pp6">Memory archive</li>
+        </ul>
+        <button class="btn btn-outline full-w" style="border-color:rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.15)" onclick="showAuth('register')" id="prem-cta">Upgrade to Premium</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH -->
+<div class="screen" id="auth">
+  <div class="auth-box">
+    <div class="auth-logo">💕 LoveLink</div>
+    <div class="auth-tagline" id="auth-tagline">Your private couple space</div>
+    <div class="auth-tabs">
+      <div class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')" data-key="signin">Sign in</div>
+      <div class="auth-tab" id="tab-register" onclick="switchAuthTab('register')" data-key="create">Create account</div>
+    </div>
+    <div id="login-form">
+      <div class="form-group"><label class="form-label" id="lbl-email">Email</label><input class="form-input" type="email" id="login-email" placeholder="your@email.com"></div>
+      <div class="form-group"><label class="form-label" id="lbl-pass">Password</label><input class="form-input" type="password" id="login-pass" placeholder="••••••••"></div>
+      <button class="btn btn-primary full-w" style="margin-top:8px" onclick="doLogin()" id="btn-login">Sign in</button>
+      <div style="text-align:center;margin-top:12px"><a style="font-size:13px;color:var(--muted);cursor:pointer" id="lbl-forgot">Forgot password?</a></div>
+    </div>
+    <div id="register-form" style="display:none">
+      <div class="form-group"><label class="form-label" id="lbl-name">Your name</label><input class="form-input" id="reg-name" placeholder="Sofia"></div>
+      <div class="form-group"><label class="form-label" id="lbl-reg-email">Email</label><input class="form-input" type="email" id="reg-email" placeholder="your@email.com"></div>
+      <div class="form-group"><label class="form-label" id="lbl-reg-pass">Password</label><input class="form-input" type="password" id="reg-pass" placeholder="••••••••"></div>
+      <button class="btn btn-primary full-w" style="margin-top:8px" onclick="doRegister()" id="btn-register">Create account</button>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="screen" id="dashboard">
+  <div class="sidebar" id="sidebar">
+    <div style="margin-bottom:8px">
+      <div class="couple-chip" id="couple-chip-sidebar">💕 <span id="sidebar-couple-name">Connect partner</span></div>
+    </div>
+    <div class="sidebar-section" data-key="menu">Menu</div>
+    <div class="sidebar-item active" onclick="showPage('feed')" id="si-feed"><span class="si-icon">📸</span><span data-key="feed">Feed</span></div>
+    <div class="sidebar-item" onclick="showPage('questions')" id="si-questions"><span class="si-icon">❓</span><span data-key="questions">Questions</span><span class="sidebar-badge">New</span></div>
+    <div class="sidebar-item" onclick="showPage('streak')" id="si-streak"><span class="si-icon">🔥</span><span data-key="streak">Streak</span></div>
+    <div class="sidebar-item" onclick="showPage('memory')" id="si-memory"><span class="si-icon">✨</span><span data-key="memory">Memory Lane</span></div>
+    <div class="sidebar-item" onclick="showPage('notifications')" id="si-notifs"><span class="si-icon">🔔</span><span data-key="notifications">Notifications</span><span class="sidebar-badge" id="notif-count">3</span></div>
+    <div class="sidebar-section" data-key="account">Account</div>
+    <div class="sidebar-item" onclick="showPage('premium')" id="si-premium"><span class="si-icon">💎</span><span data-key="premium">Premium</span></div>
+    <div class="sidebar-item" onclick="showPage('settings')" id="si-settings"><span class="si-icon">⚙️</span><span data-key="settings">Settings</span></div>
+    <div class="sidebar-item" onclick="doLogout()" style="margin-top:auto;color:var(--muted)"><span class="si-icon">👋</span><span data-key="logout">Sign out</span></div>
+  </div>
+
+  <div class="main-content">
+    <!-- FEED PAGE -->
+    <div class="page active" id="page-feed">
+      <div class="page-header">
+        <div class="page-title serif" id="feed-title">Your Feed</div>
+        <div id="couple-status-chip"></div>
+      </div>
+      <!-- Compose -->
+      <div class="feed-compose" id="compose-box" style="display:none">
+        <div class="compose-header">
+          <div class="compose-avatar" id="compose-av">😊</div>
+          <input class="compose-input" id="compose-text" placeholder="Share a moment..." data-key-ph="share_moment">
+        </div>
+        <div class="compose-actions">
+          <div class="compose-moods" id="mood-row">
+            <button class="mood-btn" onclick="toggleMood('❤️')" title="Love">❤️</button>
+            <button class="mood-btn" onclick="toggleMood('😊')" title="Happy">😊</button>
+            <button class="mood-btn" onclick="toggleMood('😂')" title="Funny">😂</button>
+            <button class="mood-btn" onclick="toggleMood('🥰')" title="Romantic">🥰</button>
+            <button class="mood-btn" onclick="toggleMood('😢')" title="Sad">😢</button>
+            <button class="mood-btn" onclick="toggleMood('🎉')" title="Celebrate">🎉</button>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="submitPost()" id="btn-post">Post</button>
+        </div>
+      </div>
+      <!-- Connect CTA if no partner -->
+      <div id="connect-cta" style="text-align:center;padding:32px;background:var(--card);border-radius:var(--r);border:2px dashed var(--rose-light);margin-bottom:20px;display:none">
+        <div style="font-size:48px;margin-bottom:12px">💑</div>
+        <div class="serif" style="font-size:20px;font-weight:300;margin-bottom:8px" id="connect-msg">Connect your partner to start sharing!</div>
+        <button class="btn btn-primary" onclick="showPage('connect')" id="connect-btn" style="margin-top:12px">Connect Partner</button>
+      </div>
+      <!-- Posts -->
+      <div id="posts-list"></div>
+    </div>
+
+    <!-- CONNECT PAGE -->
+    <div class="page" id="page-connect">
+      <div class="page-header"><div class="page-title serif" id="connect-title">Connect Your Partner</div></div>
+      <div class="connect-hero">
+        <div style="font-size:64px;margin-bottom:16px" class="heartbeat">💑</div>
+        <h2 class="serif" id="ct-share">Share your code</h2>
+        <p id="ct-sub">Send your invite code to your partner. They enter it to connect with you.</p>
+        <div class="invite-code-box">
+          <div class="invite-code" id="my-invite-code">LOVE-7K4X</div>
+          <div class="invite-code-label" id="ct-code-label">Your invite code</div>
+        </div>
+        <button class="btn btn-outline full-w mb-16" onclick="copyCode()" id="btn-copy">📋 Copy code</button>
+        <div class="divider" id="or-divider">or</div>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:12px" id="ct-enter">Enter partner's code</p>
+        <input class="form-input mb-16" id="partner-code-input" placeholder="LOVE-XXXX" style="text-align:center;font-size:18px;letter-spacing:.15em;font-weight:600">
+        <button class="btn btn-primary full-w" onclick="connectPartner()" id="btn-connect">Connect ❤️</button>
+      </div>
+    </div>
+
+    <!-- QUESTIONS PAGE -->
+    <div class="page" id="page-questions">
+      <div class="page-header"><div class="page-title serif" id="q-page-title">Couple Questions</div></div>
+      <div class="question-card">
+        <div class="q-number" id="q-num">Question 1 of 200</div>
+        <div class="q-text" id="q-text">Loading your question...</div>
+        <div class="q-hearts">💕 💕 💕</div>
+        <textarea class="q-textarea" rows="3" id="q-answer" placeholder="Your answer..." style="width:100%;margin-bottom:12px"></textarea>
+        <div id="partner-ans" style="display:none">
+          <div class="partner-answer">
+            <div class="partner-answer-label" id="partner-ans-label">Partner's answer</div>
+            <div class="partner-answer-text" id="partner-ans-text"></div>
+          </div>
+        </div>
+        <div class="q-nav">
+          <button class="btn btn-outline btn-sm" onclick="prevQ()" id="btn-prev">← Prev</button>
+          <div class="q-progress"><div class="q-progress-fill" id="q-prog" style="width:0.5%"></div></div>
+          <button class="btn btn-primary btn-sm" onclick="nextQ()" id="btn-next">Next →</button>
+        </div>
+        <button class="btn btn-outline full-w" style="margin-top:16px;border-color:var(--plum-light);color:var(--plum)" onclick="loadAIQuestion()" id="btn-ai-q">✨ Generate AI Question</button>
+        <div id="ai-loading" class="ai-loading" style="display:none">
+          <span>Generating romantic question</span>
+          <div class="dot-pulse"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STREAK PAGE -->
+    <div class="page" id="page-streak">
+      <div class="page-header"><div class="page-title serif" id="streak-page-title">Love Streak</div></div>
+      <div class="streak-hero">
+        <div class="streak-number" id="streak-num">0</div>
+        <div class="streak-label" id="streak-label-text">days together</div>
+        <div class="streak-calendar" id="streak-cal"></div>
+        <div style="margin-bottom:24px">
+          <p style="font-size:14px;color:var(--muted)" id="streak-msg">Post daily to keep your streak alive! 🔥</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-bottom:16px;font-family:'Fraunces',serif;font-size:18px;font-weight:300" id="milestone-title">Milestones</div>
+      <div class="milestone-cards" id="milestones"></div>
+    </div>
+
+    <!-- MEMORY PAGE -->
+    <div class="page" id="page-memory">
+      <div class="page-header"><div class="page-title serif" id="mem-title">Memory Lane</div></div>
+      <div class="memory-card" id="memory-card">
+        <div class="memory-date" id="mem-date">March 14, 2023</div>
+        <div class="memory-emoji" id="mem-emoji">🌸</div>
+        <div class="memory-text" id="mem-text">"Our first trip together. You were nervous but I knew it would be perfect."</div>
+        <div class="memory-caption" id="mem-caption">Posted by Sofia</div>
+        <div class="memory-nav">
+          <button class="btn-ghost" onclick="prevMemory()" id="btn-mem-prev">← Previous</button>
+          <button class="btn-ghost" onclick="nextMemory()" id="btn-mem-next">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS PAGE -->
+    <div class="page" id="page-notifications">
+      <div class="page-header"><div class="page-title serif" id="notif-title">Notifications</div></div>
+      <div style="background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--border)">
+        <div class="notif-list" id="notif-list"></div>
+      </div>
+    </div>
+
+    <!-- PREMIUM PAGE -->
+    <div class="page" id="page-premium">
+      <div class="premium-hero">
+        <div style="font-size:48px;margin-bottom:12px" class="float">💎</div>
+        <h2 class="serif" id="prem-hero-title">Unlock Premium Love</h2>
+        <p id="prem-hero-sub">Everything you need to make your relationship extraordinary</p>
+        <button class="btn" style="background:#fff;color:var(--rose-deep);font-size:16px;padding:14px 36px;border-radius:24px" onclick="upgradePremium()" id="btn-upgrade">Upgrade for $9.99/month →</button>
+      </div>
+      <div class="premium-feats">
+        <div class="pf-card"><div class="icon">🎨</div><div class="title" id="pf-t1">Exclusive Themes</div><div class="desc" id="pf-d1">Unlock 12 premium romantic themes</div></div>
+        <div class="pf-card"><div class="icon">🧠</div><div class="title" id="pf-t2">AI Love Insights</div><div class="desc" id="pf-d2">Get personalized relationship insights</div></div>
+        <div class="pf-card"><div class="icon">🔥</div><div class="title" id="pf-t3">Streak Rewards</div><div class="desc" id="pf-d3">Special rewards for milestone streaks</div></div>
+        <div class="pf-card"><div class="icon">📸</div><div class="title" id="pf-t4">Unlimited Posts</div><div class="desc" id="pf-d4">Post as much as you want, every day</div></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS PAGE -->
+    <div class="page" id="page-settings">
+      <div class="page-header"><div class="page-title serif" id="set-title">Settings</div></div>
+
+      <div class="settings-section">
+        <div class="settings-title" id="set-lang-title">Language</div>
+        <div class="lang-select" id="settings-lang-select">
+          <button class="lang-option selected" onclick="setLang('en')" data-lang="en">🇺🇸 English</button>
+          <button class="lang-option" onclick="setLang('fr')" data-lang="fr">🇫🇷 Français</button>
+          <button class="lang-option" onclick="setLang('ar')" data-lang="ar">🇲🇦 العربية</button>
+          <button class="lang-option" onclick="setLang('es')" data-lang="es">🇪🇸 Español</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-title" id="set-theme-title">Theme</div>
+        <div class="theme-grid" id="theme-grid">
+          <div class="theme-swatch selected" style="background:linear-gradient(135deg,#FF6B8A,#9B6FD0)" onclick="setTheme('rose')" title="Rose & Plum"></div>
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#6B8AFF,#B36BFF)" onclick="setTheme('blue')" title="Midnight Blue"></div>
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#FF8A6B,#FFD46B)" onclick="setTheme('sunset')" title="Sunset"></div>
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#1A1025,#3D2B4E)" onclick="setTheme('dark')" title="Dark Romance" id="dark-swatch"></div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-title" id="set-notif-title">Notifications</div>
+        <div class="settings-row">
+          <div><div class="settings-label" id="sn1">Streak reminders</div><div class="settings-sub" id="sn1s">Daily nudge to keep your streak</div></div>
+          <button class="toggle on" id="tog-streak" onclick="toggleSetting('tog-streak')"></button>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-label" id="sn2">Partner activity</div><div class="settings-sub" id="sn2s">When your partner posts or reacts</div></div>
+          <button class="toggle on" id="tog-partner" onclick="toggleSetting('tog-partner')"></button>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-label" id="sn3">Daily questions</div><div class="settings-sub" id="sn3s">New question notification</div></div>
+          <button class="toggle" id="tog-questions" onclick="toggleSetting('tog-questions')"></button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-title" id="set-account-title">Account</div>
+        <div class="settings-row">
+          <div><div class="settings-label" id="sa-couple">Couple name</div></div>
+          <input class="form-input" id="couple-name-input" style="width:180px" placeholder="Our name">
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-label" id="sa-ann">Anniversary date</div></div>
+          <input class="form-input" type="date" id="anniversary-input" style="width:180px">
+        </div>
+        <button class="btn btn-primary btn-sm" style="margin-top:16px" onclick="saveSettings()" id="btn-save-settings">Save changes</button>
+      </div>
+
+      <div style="text-align:center;margin-top:24px">
+        <button class="btn btn-outline btn-sm" style="color:var(--muted);border-color:var(--border)" onclick="doLogout()" id="btn-logout-set">Sign out</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 24px;border-radius:24px;font-size:14px;transition:transform .3s;z-index:999;opacity:0;pointer-events:none"></div>
+
+<script>
+// ===== TRANSLATIONS =====
+const T = {
+  en:{
+    badge:"The couples platform that brings you closer",
+    hero_title:"Your love story,",
+    hero_sub:"LoveLink is the private space where couples post moments, build streaks, answer fun questions, and relive memories — together.",
+    hero_cta:"Start your love story →",
+    signin:"Sign in",
+    create:"Create account",
+    feed:"Feed",questions:"Questions",streak:"Streak",memory:"Memory Lane",
+    notifications:"Notifications",premium:"Premium",settings:"Settings",logout:"Sign out",
+    menu:"Menu",account:"Account",
+    feed_title:"Your Feed",q_page_title:"Couple Questions",streak_page_title:"Love Streak",
+    mem_title:"Memory Lane",notif_title:"Notifications",set_title:"Settings",connect_title:"Connect Your Partner",
+    share_moment:"Share a moment...",btn_post:"Post",
+    connect_msg:"Connect your partner to start sharing!",connect_btn:"Connect Partner",
+    ct_share:"Share your code",ct_sub:"Send your invite code to your partner. They enter it to connect with you.",
+    ct_code_label:"Your invite code",btn_copy:"📋 Copy code",or_divider:"or",
+    ct_enter:"Enter partner's code",btn_connect:"Connect ❤️",
+    q_num:"Question",of:"of",btn_prev:"← Prev",btn_next:"Next →",btn_ai_q:"✨ Generate AI Question",
+    partner_ans_label:"Partner's answer",
+    streak_label:"days together",streak_msg:"Post daily to keep your streak alive! 🔥",milestone_title:"Milestones",
+    prem_hero_title:"Unlock Premium Love",
+    prem_hero_sub:"Everything you need to make your relationship extraordinary",
+    btn_upgrade:"Upgrade for $9.99/month →",
+    set_lang_title:"Language",set_theme_title:"Theme",set_notif_title:"Notifications",set_account_title:"Account",
+    sn1:"Streak reminders",sn1s:"Daily nudge to keep your streak",
+    sn2:"Partner activity",sn2s:"When your partner posts or reacts",
+    sn3:"Daily questions",sn3s:"New question notification",
+    sa_couple:"Couple name",sa_ann:"Anniversary date",btn_save:"Save changes",btn_logout_set:"Sign out",
+    feat_title:"Everything your love needs",
+    f1_title:"Daily Feed",f1_desc:"Share moments, moods, and memories with your partner in a private space.",
+    f2_title:"Love Streaks",f2_desc:"Keep connecting daily to build your streak. Celebrate milestones together.",
+    f3_title:"Couple Questions",f3_desc:"Answer 200+ fun romantic questions. Discover new things about each other.",
+    f4_title:"Memory Lane",f4_desc:"Relive your best moments. Surprise memory-of-the-day feature.",
+    price_title:"Simple, transparent pricing",price_sub:"Free forever. Upgrade when you're ready to unlock everything.",
+    plan_free:"Free",plan_prem:"Premium",plan_free_period:"/month",plan_prem_period:"/month",
+    pf1:"5 posts per day",pf2:"Basic themes",pf3:"Daily questions",pf4:"Couple streak",
+    pp1:"Unlimited posts",pp2:"Exclusive themes",pp3:"AI love insights",pp4:"Custom decorations",pp5:"Streak rewards",pp6:"Memory archive",
+    free_cta:"Get started free",prem_cta:"Upgrade to Premium",
+    pf_t1:"Exclusive Themes",pf_d1:"Unlock 12 premium romantic themes",
+    pf_t2:"AI Love Insights",pf_d2:"Get personalized relationship insights",
+    pf_t3:"Streak Rewards",pf_d3:"Special rewards for milestone streaks",
+    pf_t4:"Unlimited Posts",pf_d4:"Post as much as you want, every day",
+    lbl_email:"Email",lbl_pass:"Password",lbl_forgot:"Forgot password?",btn_login:"Sign in",
+    lbl_name:"Your name",lbl_reg_email:"Email",lbl_reg_pass:"Password",btn_register:"Create account",
+    auth_tagline:"Your private couple space",
+    toast_copied:"Code copied! Share it with your partner 💕",
+    toast_connected:"You're now connected! 💑",
+    toast_saved:"Settings saved ✓",toast_posted:"Moment shared! 💕",
+    toast_premium:"Redirecting to payment...",
+    nav_greeting:"Hey",
+    sidebar_connect:"Connect partner",
+  },
+  fr:{
+    badge:"La plateforme pour les couples qui vous rapproche",
+    hero_title:"Votre histoire d'amour,",
+    hero_sub:"LoveLink est l'espace privé où les couples partagent des moments, construisent des séries, répondent à des questions et revivent des souvenirs — ensemble.",
+    hero_cta:"Commencez votre histoire →",
+    signin:"Se connecter",create:"Créer un compte",
+    feed:"Fil",questions:"Questions",streak:"Série",memory:"Souvenirs",
+    notifications:"Notifications",premium:"Premium",settings:"Paramètres",logout:"Se déconnecter",
+    menu:"Menu",account:"Compte",
+    feed_title:"Votre Fil",q_page_title:"Questions de Couple",streak_page_title:"Série d'Amour",
+    mem_title:"Souvenirs",notif_title:"Notifications",set_title:"Paramètres",connect_title:"Connecter votre Partenaire",
+    share_moment:"Partagez un moment...",btn_post:"Publier",
+    connect_msg:"Connectez votre partenaire pour commencer à partager !",connect_btn:"Connecter",
+    ct_share:"Partagez votre code",ct_sub:"Envoyez votre code d'invitation à votre partenaire.",
+    ct_code_label:"Votre code d'invitation",btn_copy:"📋 Copier le code",or_divider:"ou",
+    ct_enter:"Entrez le code du partenaire",btn_connect:"Connecter ❤️",
+    q_num:"Question",of:"sur",btn_prev:"← Préc",btn_next:"Suiv →",btn_ai_q:"✨ Question IA",
+    partner_ans_label:"Réponse du partenaire",
+    streak_label:"jours ensemble",streak_msg:"Publiez chaque jour pour garder votre série ! 🔥",milestone_title:"Jalons",
+    prem_hero_title:"Débloquez l'Amour Premium",prem_hero_sub:"Tout ce qu'il faut pour une relation extraordinaire",
+    btn_upgrade:"Passer à 9,99$/mois →",
+    set_lang_title:"Langue",set_theme_title:"Thème",set_notif_title:"Notifications",set_account_title:"Compte",
+    sn1:"Rappels de série",sn1s:"Rappel quotidien pour garder votre série",
+    sn2:"Activité du partenaire",sn2s:"Quand votre partenaire publie",
+    sn3:"Questions quotidiennes",sn3s:"Notification nouvelle question",
+    sa_couple:"Nom du couple",sa_ann:"Date d'anniversaire",btn_save:"Enregistrer",btn_logout_set:"Se déconnecter",
+    feat_title:"Tout ce que votre amour mérite",
+    f1_title:"Fil d'Actualité",f1_desc:"Partagez des moments, humeurs et souvenirs dans un espace privé.",
+    f2_title:"Séries d'Amour",f2_desc:"Connectez-vous chaque jour. Célébrez vos jalons ensemble.",
+    f3_title:"Questions de Couple",f3_desc:"Répondez à plus de 200 questions romantiques. Découvrez-vous davantage.",
+    f4_title:"Souvenirs",f4_desc:"Revivez vos meilleurs moments. Souvenir surprise du jour.",
+    price_title:"Prix simples et transparents",price_sub:"Gratuit pour toujours. Passez à Premium quand vous voulez.",
+    plan_free:"Gratuit",plan_prem:"Premium",plan_free_period:"/mois",plan_prem_period:"/mois",
+    pf1:"5 publications par jour",pf2:"Thèmes de base",pf3:"Questions quotidiennes",pf4:"Série du couple",
+    pp1:"Publications illimitées",pp2:"Thèmes exclusifs",pp3:"Insights IA",pp4:"Décorations personnalisées",pp5:"Récompenses de série",pp6:"Archive de souvenirs",
+    free_cta:"Commencer gratuitement",prem_cta:"Passer à Premium",
+    pf_t1:"Thèmes Exclusifs",pf_d1:"Débloquez 12 thèmes romantiques premium",
+    pf_t2:"Insights IA",pf_d2:"Obtenez des insights personnalisés",
+    pf_t3:"Récompenses de Série",pf_d3:"Récompenses spéciales aux étapes clés",
+    pf_t4:"Publications Illimitées",pf_d4:"Publiez autant que vous voulez",
+    lbl_email:"Email",lbl_pass:"Mot de passe",lbl_forgot:"Mot de passe oublié ?",btn_login:"Se connecter",
+    lbl_name:"Votre prénom",lbl_reg_email:"Email",lbl_reg_pass:"Mot de passe",btn_register:"Créer un compte",
+    auth_tagline:"Votre espace privé de couple",
+    toast_copied:"Code copié ! Partagez-le avec votre partenaire 💕",
+    toast_connected:"Vous êtes maintenant connectés ! 💑",
+    toast_saved:"Paramètres enregistrés ✓",toast_posted:"Moment partagé ! 💕",toast_premium:"Redirection vers le paiement...",
+    nav_greeting:"Bonjour",sidebar_connect:"Connecter partenaire",
+  },
+  ar:{
+    badge:"منصة الأزواج التي تقربكم من بعضكم",
+    hero_title:"قصة حبكم،",
+    hero_sub:"LoveLink هو الفضاء الخاص حيث تشاركون اللحظات والذكريات معاً.",
+    hero_cta:"ابدأ قصة حبك ←",
+    signin:"تسجيل الدخول",create:"إنشاء حساب",
+    feed:"المنشورات",questions:"الأسئلة",streak:"الاستمرارية",memory:"ذاكرة اللحظات",
+    notifications:"الإشعارات",premium:"مميز",settings:"الإعدادات",logout:"تسجيل الخروج",
+    menu:"القائمة",account:"الحساب",
+    feed_title:"منشوراتك",q_page_title:"أسئلة الزوجين",streak_page_title:"استمرارية الحب",
+    mem_title:"ذاكرة اللحظات",notif_title:"الإشعارات",set_title:"الإعدادات",connect_title:"ربط شريكك",
+    share_moment:"شارك لحظة...",btn_post:"نشر",
+    connect_msg:"اربط شريكك لتبدأ المشاركة!",connect_btn:"ربط الشريك",
+    ct_share:"شارك كودك",ct_sub:"أرسل كود الدعوة الخاص بك لشريكك.",
+    ct_code_label:"كود الدعوة",btn_copy:"📋 نسخ الكود",or_divider:"أو",
+    ct_enter:"أدخل كود شريكك",btn_connect:"تواصل ❤️",
+    q_num:"سؤال",of:"من",btn_prev:"→ السابق",btn_next:"التالي ←",btn_ai_q:"✨ سؤال بالذكاء الاصطناعي",
+    partner_ans_label:"إجابة شريكك",
+    streak_label:"أيام معاً",streak_msg:"انشر يومياً للحفاظ على استمراريتك! 🔥",milestone_title:"المراحل",
+    prem_hero_title:"افتح الحب المميز",prem_hero_sub:"كل ما تحتاجه لجعل علاقتك استثنائية",
+    btn_upgrade:"ترقية بـ 9.99$/شهر ←",
+    set_lang_title:"اللغة",set_theme_title:"المظهر",set_notif_title:"الإشعارات",set_account_title:"الحساب",
+    sn1:"تذكيرات الاستمرارية",sn1s:"تذكير يومي للحفاظ على استمراريتك",
+    sn2:"نشاط الشريك",sn2s:"عند نشر شريكك أو تفاعله",
+    sn3:"الأسئلة اليومية",sn3s:"إشعار بسؤال جديد",
+    sa_couple:"اسم الزوجين",sa_ann:"تاريخ الذكرى",btn_save:"حفظ التغييرات",btn_logout_set:"تسجيل الخروج",
+    feat_title:"كل ما يحتاجه حبكم",
+    f1_title:"المنشورات اليومية",f1_desc:"شارك اللحظات والمزاج والذكريات في مساحة خاصة.",
+    f2_title:"استمرارية الحب",f2_desc:"تواصل يومياً لبناء استمراريتك. احتفل بالمراحل معاً.",
+    f3_title:"أسئلة الزوجين",f3_desc:"أجب على أكثر من 200 سؤال رومانسي ممتع.",
+    f4_title:"ذاكرة اللحظات",f4_desc:"أعد عيش أجمل لحظاتك. ذكرى مفاجئة كل يوم.",
+    price_title:"أسعار بسيطة وشفافة",price_sub:"مجاني للأبد. قم بالترقية عندما تريد.",
+    plan_free:"مجاني",plan_prem:"مميز",plan_free_period:"/شهر",plan_prem_period:"/شهر",
+    pf1:"5 منشورات يومياً",pf2:"مظاهر أساسية",pf3:"أسئلة يومية",pf4:"استمرارية الزوجين",
+    pp1:"منشورات غير محدودة",pp2:"مظاهر حصرية",pp3:"تحليل الحب بالذكاء الاصطناعي",pp4:"ديكورات مخصصة",pp5:"مكافآت الاستمرارية",pp6:"أرشيف الذكريات",
+    free_cta:"ابدأ مجاناً",prem_cta:"الترقية إلى مميز",
+    pf_t1:"مظاهر حصرية",pf_d1:"افتح 12 مظهراً رومانسياً مميزاً",
+    pf_t2:"تحليلات الحب",pf_d2:"احصل على رؤى شخصية للعلاقة",
+    pf_t3:"مكافآت الاستمرارية",pf_d3:"مكافآت خاصة عند المراحل",
+    pf_t4:"منشورات غير محدودة",pf_d4:"انشر بقدر ما تريد كل يوم",
+    lbl_email:"البريد الإلكتروني",lbl_pass:"كلمة المرور",lbl_forgot:"نسيت كلمة المرور؟",btn_login:"تسجيل الدخول",
+    lbl_name:"اسمك",lbl_reg_email:"البريد الإلكتروني",lbl_reg_pass:"كلمة المرور",btn_register:"إنشاء حساب",
+    auth_tagline:"مساحتك الخاصة كزوجين",
+    toast_copied:"تم نسخ الكود! شاركه مع شريكك 💕",
+    toast_connected:"أنتما متصلان الآن! 💑",
+    toast_saved:"تم حفظ الإعدادات ✓",toast_posted:"تمت مشاركة اللحظة! 💕",toast_premium:"جارٍ التحويل للدفع...",
+    nav_greeting:"أهلاً",sidebar_connect:"ربط الشريك",
+  },
+  es:{
+    badge:"La plataforma de parejas que os acerca",
+    hero_title:"Vuestra historia de amor,",
+    hero_sub:"LoveLink es el espacio privado donde las parejas comparten momentos, construyen rachas, responden preguntas y reviven recuerdos — juntos.",
+    hero_cta:"Empieza vuestra historia →",
+    signin:"Iniciar sesión",create:"Crear cuenta",
+    feed:"Feed",questions:"Preguntas",streak:"Racha",memory:"Recuerdos",
+    notifications:"Notificaciones",premium:"Premium",settings:"Ajustes",logout:"Cerrar sesión",
+    menu:"Menú",account:"Cuenta",
+    feed_title:"Tu Feed",q_page_title:"Preguntas de Pareja",streak_page_title:"Racha de Amor",
+    mem_title:"Recuerdos",notif_title:"Notificaciones",set_title:"Ajustes",connect_title:"Conectar con tu Pareja",
+    share_moment:"Comparte un momento...",btn_post:"Publicar",
+    connect_msg:"¡Conecta con tu pareja para empezar a compartir!",connect_btn:"Conectar Pareja",
+    ct_share:"Comparte tu código",ct_sub:"Envía tu código de invitación a tu pareja.",
+    ct_code_label:"Tu código de invitación",btn_copy:"📋 Copiar código",or_divider:"o",
+    ct_enter:"Introduce el código de tu pareja",btn_connect:"Conectar ❤️",
+    q_num:"Pregunta",of:"de",btn_prev:"← Ant",btn_next:"Sig →",btn_ai_q:"✨ Pregunta con IA",
+    partner_ans_label:"Respuesta de tu pareja",
+    streak_label:"días juntos",streak_msg:"¡Publica cada día para mantener vuestra racha! 🔥",milestone_title:"Hitos",
+    prem_hero_title:"Desbloquea el Amor Premium",prem_hero_sub:"Todo lo que necesitáis para una relación extraordinaria",
+    btn_upgrade:"Actualizar por 9,99$/mes →",
+    set_lang_title:"Idioma",set_theme_title:"Tema",set_notif_title:"Notificaciones",set_account_title:"Cuenta",
+    sn1:"Recordatorios de racha",sn1s:"Aviso diario para mantener tu racha",
+    sn2:"Actividad de la pareja",sn2s:"Cuando tu pareja publica o reacciona",
+    sn3:"Preguntas diarias",sn3s:"Notificación de nueva pregunta",
+    sa_couple:"Nombre de pareja",sa_ann:"Fecha de aniversario",btn_save:"Guardar cambios",btn_logout_set:"Cerrar sesión",
+    feat_title:"Todo lo que necesita vuestro amor",
+    f1_title:"Feed Diario",f1_desc:"Comparte momentos, estados de ánimo y recuerdos en un espacio privado.",
+    f2_title:"Rachas de Amor",f2_desc:"Conecta cada día para construir vuestra racha. Celebrad hitos juntos.",
+    f3_title:"Preguntas de Pareja",f3_desc:"Responded 200+ preguntas románticas divertidas. Descubríos el uno al otro.",
+    f4_title:"Recuerdos",f4_desc:"Revivid vuestros mejores momentos. Recuerdo sorpresa del día.",
+    price_title:"Precios simples y transparentes",price_sub:"Gratis para siempre. Actualiza cuando quieras.",
+    plan_free:"Gratis",plan_prem:"Premium",plan_free_period:"/mes",plan_prem_period:"/mes",
+    pf1:"5 publicaciones al día",pf2:"Temas básicos",pf3:"Preguntas diarias",pf4:"Racha de pareja",
+    pp1:"Publicaciones ilimitadas",pp2:"Temas exclusivos",pp3:"Análisis IA",pp4:"Decoraciones personalizadas",pp5:"Recompensas de racha",pp6:"Archivo de recuerdos",
+    free_cta:"Empezar gratis",prem_cta:"Actualizar a Premium",
+    pf_t1:"Temas Exclusivos",pf_d1:"Desbloquea 12 temas románticos premium",
+    pf_t2:"Análisis de Amor IA",pf_d2:"Obtén insights personalizados de la relación",
+    pf_t3:"Recompensas de Racha",pf_d3:"Recompensas especiales en hitos",
+    pf_t4:"Publicaciones Ilimitadas",pf_d4:"Publica todo lo que quieras cada día",
+    lbl_email:"Email",lbl_pass:"Contraseña",lbl_forgot:"¿Olvidaste tu contraseña?",btn_login:"Iniciar sesión",
+    lbl_name:"Tu nombre",lbl_reg_email:"Email",lbl_reg_pass:"Contraseña",btn_register:"Crear cuenta",
+    auth_tagline:"Tu espacio privado de pareja",
+    toast_copied:"¡Código copiado! Compártelo con tu pareja 💕",
+    toast_connected:"¡Ya estáis conectados! 💑",
+    toast_saved:"Ajustes guardados ✓",toast_posted:"¡Momento compartido! 💕",toast_premium:"Redirigiendo al pago...",
+    nav_greeting:"Hola",sidebar_connect:"Conectar pareja",
+  }
+};
+
+// ===== STATE =====
+let state = {
+  lang: localStorage.getItem('ll_lang') || 'en',
+  user: null,
+  partner: null,
+  streak: 0,
+  posts:[],
+  currentMood:'',
+  currentQ:0,
+  currentMem:0,
+  isPremium:false
+};
+
+const QUESTIONS = [
+  "What was your first impression of me?",
+  "What's our funniest memory together?",
+  "Where would you take me on our dream date?",
+  "What's the thing I do that makes you smile most?",
+  "If we could live anywhere in the world, where would you choose?",
+  "What song reminds you of us?",
+  "What's a goal you want us to achieve together?",
+  "What's the most romantic thing I've ever done for you?",
+  "If you could relive one day of our relationship, which would it be?",
+  "What's something new you want us to try together?",
+  "What's your favourite thing about being in a relationship with me?",
+  "What does a perfect morning together look like?",
+  "What's something you've always wanted to tell me but haven't yet?",
+  "How has our relationship changed you for the better?",
+  "What tradition do you want us to start?"
+];
+
+const MEMORIES = [
+  {emoji:"🌸",text:"Our first trip together. You were nervous but I knew it would be perfect.",date:"March 14, 2023",caption:"Posted by Sofia"},
+  {emoji:"☀️",text:"That sunset we watched from the rooftop. We stayed until the stars appeared.",date:"July 8, 2023",caption:"Posted by Marcus"},
+  {emoji:"🎂",text:"Your surprise birthday party! I still can't believe you cried happy tears.",date:"November 21, 2023",caption:"Posted by Sofia"},
+  {emoji:"🌊",text:"The beach day when we got caught in the rain and danced anyway.",date:"August 3, 2023",caption:"Posted by Marcus"},
+  {emoji:"☕",text:"The café where we had our first date. The coffee was terrible but I didn't care.",date:"January 15, 2023",caption:"Posted by Sofia"}
+];
+
+const NOTIFICATIONS = [
+  {icon:"🔥",text:"Your streak is at 7 days! Keep it going!",time:"2 min ago",unread:true},
+  {icon:"❤️",text:"Your partner reacted to your moment with a heart",time:"1 hour ago",unread:true},
+  {icon:"❓",text:"New couple question available — answer together!",time:"3 hours ago",unread:true},
+  {icon:"🎉",text:"You reached a 7-day streak milestone! 🎊",time:"Yesterday",unread:false},
+  {icon:"💕",text:"Your partner posted a new moment",time:"Yesterday",unread:false}
+];
+
+const SAMPLE_POSTS = [
+  {id:1,name:"Sofia",avatar:"🌸",bg:"linear-gradient(135deg,#FFB3C4,#FF6B8A)",mood:"❤️",text:"Spent the morning making pancakes together and watching our favourite show. These little moments are everything. 🥞",time:"Just now",likes:3,liked:false},
+  {id:2,name:"Marcus",avatar:"🌊",bg:"linear-gradient(135deg,#B3D4FF,#6B8AFF)",mood:"😊",text:"Found our old ticket stubs from the first concert we went to. Can't believe it was only 2 years ago!",time:"2 hours ago",likes:5,liked:false}
+];
+
+// ===== LANG =====
+function t(key){return T[state.lang][key]||T.en[key]||key}
+
+function applyLang(lang){
+  state.lang=lang;
+  localStorage.setItem('ll_lang',lang);
+  const isRTL=lang==='ar';
+  document.documentElement.dir=isRTL?'rtl':'ltr';
+  document.documentElement.lang=lang;
+
+  const map={
+    'badge-text':'badge','hero-title':'hero_title','hero-sub':'hero_sub','hero-cta':'hero_cta',
+    'hero-login':'signin','nav-login':'signin','nav-register':'create',
+    'feat-title':'feat_title','f1-title':'f1_title','f1-desc':'f1_desc',
+    'f2-title':'f2_title','f2-desc':'f2_desc','f3-title':'f3_title','f3-desc':'f3_desc',
+    'f4-title':'f4_title','f4-desc':'f4_desc',
+    'price-title':'price_title','price-sub':'price_sub',
+    'plan-free':'plan_free','plan-prem':'plan_prem','plan-free-period':'plan_free_period','plan-prem-period':'plan_prem_period',
+    'pf1':'pf1','pf2':'pf2','pf3':'pf3','pf4':'pf4',
+    'pp1':'pp1','pp2':'pp2','pp3':'pp3','pp4':'pp4','pp5':'pp5','pp6':'pp6',
+    'free-cta':'free_cta','prem-cta':'prem_cta',
+    'tab-login':'signin','tab-register':'create',
+    'auth-tagline':'auth_tagline',
+    'lbl-email':'lbl_email','lbl-pass':'lbl_pass','lbl-forgot':'lbl_forgot','btn-login':'btn_login',
+    'lbl-name':'lbl_name','lbl-reg-email':'lbl_reg_email','lbl-reg-pass':'lbl_reg_pass','btn-register':'btn_register',
+    'feed-title':'feed_title','q-page-title':'q_page_title','streak-page-title':'streak_page_title',
+    'mem-title':'mem_title','notif-title':'notif_title','set-title':'set_title','connect-title':'connect_title',
+    'btn-post':'btn_post','connect-msg':'connect_msg','connect-btn':'connect_btn',
+    'ct-share':'ct_share','ct-sub':'ct_sub','ct-code-label':'ct_code_label','btn-copy':'btn_copy',
+    'or-divider':'or_divider','ct-enter':'ct_enter','btn-connect':'btn_connect',
+    'btn-prev':'btn_prev','btn-next':'btn_next','btn-ai-q':'btn_ai_q',
+    'partner-ans-label':'partner_ans_label',
+    'streak-label-text':'streak_label','streak-msg':'streak_msg','milestone-title':'milestone_title',
+    'prem-hero-title':'prem_hero_title','prem-hero-sub':'prem_hero_sub','btn-upgrade':'btn_upgrade',
+    'set-lang-title':'set_lang_title','set-theme-title':'set_theme_title','set-notif-title':'set_notif_title','set-account-title':'set_account_title',
+    'sn1':'sn1','sn1s':'sn1s','sn2':'sn2','sn2s':'sn2s','sn3':'sn3','sn3s':'sn3s',
+    'sa-couple':'sa_couple','sa-ann':'sa_ann','btn-save-settings':'btn_save','btn-logout-set':'btn_logout_set',
+    'pf-t1':'pf_t1','pf-d1':'pf_d1','pf-t2':'pf_t2','pf-d2':'pf_d2',
+    'pf-t3':'pf_t3','pf-d3':'pf_d3','pf-t4':'pf_t4','pf-d4':'pf_d4',
+    'sidebar-connect':'sidebar_connect',
+  };
+  for(const[id,key] of Object.entries(map)){
+    const el=document.getElementById(id);
+    if(el)el.textContent=t(key);
+  }
+
+  const langLabel=document.getElementById('lang-label');
+  if(langLabel)langLabel.textContent={en:'EN',fr:'FR',ar:'ع',es:'ES'}[lang];
+
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    const k=el.getAttribute('data-key');
+    if(T[lang][k])el.textContent=T[lang][k];
+  });
+
+  document.querySelectorAll('[data-key-ph]').forEach(el=>{
+    const k=el.getAttribute('data-key-ph');
+    if(T[lang][k])el.placeholder=T[lang][k];
+  });
+
+  // Update lang option buttons
+  document.querySelectorAll('.lang-option').forEach(btn=>{
+    btn.classList.toggle('selected',btn.getAttribute('data-lang')===lang);
+  });
+
+  // Update Q display
+  if(document.getElementById('q-text'))updateQ();
+}
+
+function setLang(lang){
+  applyLang(lang);
+  document.getElementById('lang-menu').style.display='none';
+  if(state.user)showToast(t('toast_saved'));
+}
+
+function toggleLangMenu(){
+  const m=document.getElementById('lang-menu');
+  m.style.display=m.style.display==='none'?'block':'none';
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.nav-actions'))
+    document.getElementById('lang-menu').style.display='none';
+});
+
+// ===== ROUTING =====
+function goTo(screen,page){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById(screen);
+  if(el)el.classList.add('active');
+  if(page)showPage(page);
+}
+
+function showAuth(tab){
+  goTo('auth');
+  switchAuthTab(tab||'login');
+}
+
+function switchAuthTab(tab){
+  document.getElementById('login-form').style.display=tab==='login'?'block':'none';
+  document.getElementById('register-form').style.display=tab==='register'?'block':'none';
+  document.getElementById('tab-login').classList.toggle('active',tab==='login');
+  document.getElementById('tab-register').classList.toggle('active',tab==='register');
+}
+
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(s=>s.classList.remove('active'));
+  const pg=document.getElementById('page-'+page);
+  const si=document.getElementById('si-'+page);
+  if(pg)pg.classList.add('active');
+  if(si)si.classList.add('active');
+  if(page==='connect')showConnectPage();
+  if(page==='streak')renderStreak();
+  if(page==='memory')renderMemory();
+  if(page==='notifications')renderNotifications();
+  if(page==='questions')updateQ();
+}
+
+// ===== AUTH =====
+function doLogin(){
+  const email=document.getElementById('login-email').value;
+  const pass=document.getElementById('login-pass').value;
+  if(!email||!pass){showToast('Please fill all fields');return;}
+  // Simulate auth
+  const name=email.split('@')[0];
+  state.user={name:capitalize(name),email,avatar:'💕'};
+  state.streak=Math.floor(Math.random()*50)+5;
+  state.posts=[...SAMPLE_POSTS];
+  state.partner={name:'Your Partner',connected:true};
+  goToDashboard();
+}
+
+function doRegister(){
+  const name=document.getElementById('reg-name').value;
+  const email=document.getElementById('reg-email').value;
+  const pass=document.getElementById('reg-pass').value;
+  if(!name||!email||!pass){showToast('Please fill all fields');return;}
+  state.user={name,email,avatar:'💕'};
+  state.streak=0;
+  state.posts=[];
+  state.partner=null;
+  goToDashboard();
+}
+
+function goToDashboard(){
+  document.getElementById('nav-auth-btns').style.display='none';
+  const nu=document.getElementById('nav-user');
+  nu.style.display='flex';
+  document.getElementById('nav-greeting').textContent=t('nav_greeting')+', '+state.user.name+'!';
+  document.getElementById('nav-avatar').textContent=state.user.avatar;
+  goTo('dashboard','feed');
+  renderFeed();
+  generateInviteCode();
+}
+
+function doLogout(){
+  state.user=null;state.partner=null;
+  document.getElementById('nav-auth-btns').style.display='flex';
+  document.getElementById('nav-user').style.display='none';
+  goTo('landing');
+}
+
+function capitalize(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+
+// ===== FEED =====
+function renderFeed(){
+  const hasPartner=state.partner&&state.partner.connected;
+  document.getElementById('compose-box').style.display=hasPartner?'block':'none';
+  document.getElementById('connect-cta').style.display=hasPartner?'none':'block';
+  document.getElementById('compose-av').textContent=state.user?state.user.avatar:'💕';
+
+  const list=document.getElementById('posts-list');
+  list.innerHTML='';
+  state.posts.forEach(post=>{
+    const card=document.createElement('div');
+    card.className='post-card';
+    card.innerHTML=`
+      <div class="post-header">
+        <div class="post-avatar" style="background:${post.bg}">${post.avatar}</div>
+        <div class="post-meta">
+          <div class="post-name">${post.name}</div>
+          <div class="post-time">${post.time}</div>
+        </div>
+        <div class="post-mood">${post.mood}</div>
+      </div>
+      <div class="post-text">${post.text}</div>
+      <div class="post-reactions">
+        <button class="reaction-btn ${post.liked?'liked':''}" onclick="toggleLike(${post.id})">
+          ${post.liked?'❤️':'🤍'} ${post.likes}
+        </button>
+        <button class="reaction-btn">💬 Comment</button>
+        <button class="reaction-btn">📤 Share</button>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+let selectedMood='❤️';
+function toggleMood(m){
+  selectedMood=m;
+  document.querySelectorAll('.mood-btn').forEach(b=>{b.classList.toggle('active',b.textContent===m)});
+}
+
+function submitPost(){
+  const text=document.getElementById('compose-text').value.trim();
+  if(!text){showToast('Write something first!');return;}
+  const post={
+    id:Date.now(),name:state.user.name,
+    avatar:state.user.avatar,bg:'linear-gradient(135deg,#FFB3C4,#FF6B8A)',
+    mood:selectedMood,text,time:'Just now',likes:0,liked:false
+  };
+  state.posts.unshift(post);
+  document.getElementById('compose-text').value='';
+  state.streak++;
+  renderFeed();
+  showToast(t('toast_posted'));
+}
+
+function toggleLike(id){
+  const post=state.posts.find(p=>p.id===id);
+  if(post){post.liked=!post.liked;post.likes+=post.liked?1:-1;renderFeed();}
+}
+
+// ===== CONNECT =====
+function generateInviteCode(){
+  const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  let code='LOVE-';
+  for(let i=0;i<4;i++)code+=chars[Math.floor(Math.random()*chars.length)];
+  document.getElementById('my-invite-code').textContent=code;
+  if(document.getElementById('sidebar-couple-name'))
+    document.getElementById('sidebar-couple-name').textContent=
+      state.partner?state.user.name+' & '+state.partner.name:t('sidebar_connect');
+}
+
+function showConnectPage(){
+  generateInviteCode();
+}
+
+function copyCode(){
+  const code=document.getElementById('my-invite-code').textContent;
+  navigator.clipboard.writeText(code).catch(()=>{});
+  showToast(t('toast_copied'));
+}
+
+function connectPartner(){
+  const code=document.getElementById('partner-code-input').value.trim();
+  if(!code||code.length<6){showToast('Enter a valid invite code');return;}
+  state.partner={name:'Partner',connected:true};
+  document.getElementById('sidebar-couple-name').textContent=state.user.name+' & Partner';
+  showToast(t('toast_connected'));
+  setTimeout(()=>showPage('feed'),1000);
+  renderFeed();
+}
+
+// ===== QUESTIONS =====
+function updateQ(){
+  const q=QUESTIONS[state.currentQ]||QUESTIONS[0];
+  const total=QUESTIONS.length;
+  document.getElementById('q-text').textContent='"'+q+'"';
+  document.getElementById('q-num').textContent=t('q_num')+' '+(state.currentQ+1)+' '+t('of')+' '+total;
+  const pct=((state.currentQ+1)/total*100).toFixed(1);
+  document.getElementById('q-prog').style.width=pct+'%';
+  document.getElementById('q-answer').value='';
+  document.getElementById('partner-ans').style.display='none';
+}
+
+function nextQ(){
+  const ans=document.getElementById('q-answer').value.trim();
+  if(ans){
+    const partnerAns=["That's exactly how I felt too! 💕","Aww, I love that you said that! 🥰","Haha yes!! This is my answer too 😂","You always know what to say ❤️","I never thought of it that way!"];
+    document.getElementById('partner-ans').style.display='block';
+    document.getElementById('partner-ans-text').textContent=partnerAns[Math.floor(Math.random()*partnerAns.length)];
+  }
+  if(state.currentQ<QUESTIONS.length-1){state.currentQ++;updateQ();}
+}
+
+function prevQ(){
+  if(state.currentQ>0){state.currentQ--;updateQ();}
+}
+
+async function loadAIQuestion(){
+  const loading=document.getElementById('ai-loading');
+  const qText=document.getElementById('q-text');
+  loading.style.display='flex';
+  qText.style.opacity='0.4';
+  document.getElementById('btn-ai-q').disabled=true;
+
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:`You are a romantic relationship expert creating unique couple questions. Generate a single, thoughtful and romantic question for couples to answer together. The question should be ${state.lang==='fr'?'in French':state.lang==='ar'?'in Arabic':state.lang==='es'?'in Spanish':'in English'}. Return ONLY the question, no quotes, no explanations, no preamble.`,
+        messages:[{role:'user',content:'Generate a unique couple question that is deep, romantic, and fun to answer together.'}]
+      })
+    });
+    const data=await resp.json();
+    const q=data.content&&data.content[0]?data.content[0].text.trim():'What made you fall in love with me?';
+    qText.textContent='"'+q+'"';
+    qText.style.opacity='1';
+  }catch(e){
+    qText.textContent='"What is your favourite thing to do together on a rainy day?"';
+    qText.style.opacity='1';
+  }
+  loading.style.display='none';
+  document.getElementById('btn-ai-q').disabled=false;
+}
+
+// ===== STREAK =====
+function renderStreak(){
+  document.getElementById('streak-num').textContent=state.streak;
+  const cal=document.getElementById('streak-cal');
+  cal.innerHTML='';
+  for(let i=0;i<28;i++){
+    const day=document.createElement('div');
+    day.className='streak-day';
+    if(i===27){day.classList.add('today');day.textContent='Today'}
+    else if(i>=28-state.streak&&i<27){day.classList.add('done');day.textContent='✓'}
+    else{day.classList.add('empty')}
+    cal.appendChild(day);
+  }
+
+  const milestones=[
+    {days:7,icon:'🔥',label:'Week',achieved:state.streak>=7},
+    {days:14,icon:'💕',label:'2 Weeks',achieved:state.streak>=14},
+    {days:30,icon:'🌙',label:'Month',achieved:state.streak>=30},
+    {days:100,icon:'👑',label:'100 Days',achieved:state.streak>=100},
+    {days:365,icon:'⭐',label:'1 Year',achieved:state.streak>=365},
+  ];
+  const mc=document.getElementById('milestones');
+  mc.innerHTML='';
+  milestones.forEach(m=>{
+    const el=document.createElement('div');
+    el.className='milestone'+(m.achieved?' achieved':'');
+    el.innerHTML=`<div class="milestone-icon">${m.icon}</div><div class="milestone-days">${m.days}d</div><div class="milestone-label">${m.label}</div>`;
+    mc.appendChild(el);
+  });
+}
+
+// ===== MEMORY =====
+function renderMemory(){
+  const m=MEMORIES[state.currentMem];
+  document.getElementById('mem-date').textContent=m.date;
+  document.getElementById('mem-emoji').textContent=m.emoji;
+  document.getElementById('mem-text').textContent='"'+m.text+'"';
+  document.getElementById('mem-caption').textContent=m.caption;
+}
+
+function nextMemory(){state.currentMem=(state.currentMem+1)%MEMORIES.length;renderMemory();}
+function prevMemory(){state.currentMem=(state.currentMem-1+MEMORIES.length)%MEMORIES.length;renderMemory();}
+
+// ===== NOTIFICATIONS =====
+function renderNotifications(){
+  const list=document.getElementById('notif-list');
+  list.innerHTML='';
+  NOTIFICATIONS.forEach(n=>{
+    const el=document.createElement('div');
+    el.className='notif-item'+(n.unread?' unread':'');
+    el.innerHTML=`
+      <div class="notif-icon">${n.icon}</div>
+      <div style="flex:1"><div class="notif-text">${n.text}</div><div class="notif-time">${n.time}</div></div>
+      ${n.unread?'<div class="notif-dot"></div>':''}
+    `;
+    el.onclick=()=>{n.unread=false;el.classList.remove('unread');updateNotifCount();};
+    list.appendChild(el);
+  });
+  updateNotifCount();
+}
+
+function updateNotifCount(){
+  const count=NOTIFICATIONS.filter(n=>n.unread).length;
+  const badge=document.getElementById('notif-count');
+  if(badge){badge.textContent=count;badge.style.display=count?'':'none';}
+}
+
+// ===== SETTINGS =====
+function toggleSetting(id){
+  const btn=document.getElementById(id);
+  btn.classList.toggle('on');
+}
+
+function saveSettings(){
+  showToast(t('toast_saved'));
+  const cname=document.getElementById('couple-name-input').value;
+  if(cname&&document.getElementById('sidebar-couple-name'))
+    document.getElementById('sidebar-couple-name').textContent=cname;
+}
+
+function setTheme(theme){
+  document.querySelectorAll('.theme-swatch').forEach(s=>s.classList.remove('selected'));
+  const themes={
+    rose:{rose:'#FF6B8A','rose-deep':'#E8527A','plum':'#6B3FA0','plum-light':'#9B6FD0'},
+    blue:{rose:'#6B8AFF','rose-deep':'#527AE8','plum':'#3FA06B','plum-light':'#6FD09B'},
+    sunset:{rose:'#FF8A6B','rose-deep':'#E87A52','plum':'#A06B3F','plum-light':'#D09B6F'},
+    dark:{rose:'#FF6B8A','rose-deep':'#E8527A','plum':'#6B3FA0','plum-light':'#9B6FD0'}
+  };
+  const t2=themes[theme]||themes.rose;
+  for(const[k,v] of Object.entries(t2)){
+    document.documentElement.style.setProperty('--'+k,v);
+  }
+  event.currentTarget.classList.add('selected');
+}
+
+function upgradePremium(){
+  showToast(t('toast_premium'));
+  setTimeout(()=>{state.isPremium=true;showToast('Welcome to Premium! 💎');},2000);
+}
+
+// ===== TOAST =====
+function showToast(msg){
+  const toast=document.getElementById('toast');
+  toast.textContent=msg;
+  toast.style.opacity='1';
+  toast.style.transform='translateX(-50%) translateY(0)';
+  setTimeout(()=>{toast.style.opacity='0';toast.style.transform='translateX(-50%) translateY(80px)';},3000);
+}
+
+// ===== INIT =====
+applyLang(state.lang);
+
+// Auto-detect browser language
+const browserLang=navigator.language.split('-')[0];
+if(['en','fr','ar','es'].includes(browserLang)&&!localStorage.getItem('ll_lang')){
+  applyLang(browserLang);
+}
+</script>
+</body>
+</html>
